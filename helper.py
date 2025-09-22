@@ -1,3 +1,4 @@
+#:import MDToolbar kivymd.uix.toolbar.MDToolbar
 kv_string = """
 ScreenManager:
     LoginScreen:
@@ -181,7 +182,7 @@ ScreenManager:
                     height: self.minimum_height
 
                     FitImage:
-                        source: "chess.png"
+                        source: "chess.png"  # Make sure this image exists
                         size_hint: None, None
                         size: "100dp", "100dp"
                         radius: [50, 50]
@@ -201,15 +202,15 @@ ScreenManager:
                             height: self.texture_size[1]
 
                         MDLabel:
-                            text: "Habit Streak: 12 days"
+                            text: f"Habit Streak: {app.get_max_streak()} days"
                             font_style: "Subtitle1"
                             halign: "left"
                             size_hint_y: None
                             height: self.texture_size[1]
 
-
                 MDSeparator:
                     height: "1dp"
+                    
                 BoxLayout:
                     orientation: "horizontal"
                     spacing: "16dp"
@@ -230,42 +231,68 @@ ScreenManager:
                         md_bg_color: 0.2, 0.6, 0.86, 1
                         text_color: 1, 1, 1, 1
                         on_release: app.add_habit()
-                        
-                ScrollView:
-                    MDBoxLayout:
-                        id: table_container
-                        orientation: "vertical"
-                        adaptive_height: True
-                        spacing: "10dp"
-                        padding: "16dp"
 
-                        MDLabel:
-                            text: "Your Habits"
-                            font_style: "H6"
-                            size_hint_y: None
-                            height: self.texture_size[1]
-                            padding_y: "10dp"
+                MDSeparator:
+                    height: "1dp"
+                        
+                MDLabel:
+                    text: "Your Habits"
+                    font_style: "H6"
+                    size_hint_y: None
+                    height: "40dp"
+                    padding_y: "10dp"
+
+                
+                MDBoxLayout:
+                    id: table_container
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: "150dp"
+                    spacing: "5dp"
+                    
 
                 # Spacer
                 Widget:
                     size_hint_y: None
-                    height: "20dp"
+                    height: "1dp"
+                        
+                    
 
                         
         MDBottomNavigationItem:
-            name: "screen 2"
-            text: "Calendar"
+            name: "activities"
+            text: "Activities"
             icon: "calendar"
-            MDLabel:
-                text: "This is Upload"
-                halign: "center"
+            
 
+            title: "Activities"
+            name: "activities_tab"
+            MDBoxLayout:
+                orientation: 'vertical'
+                MDTopAppBar:
+                    title: "Activity History"
+                    elevation: 4
+                    left_action_items: [["calendar", lambda x: app.show_calendar()]]
+                MDLabel:
+                    id: selected_date_label
+                    text: "Select a date to view activities"
+                    halign: 'center'
+                    size_hint_y: None
+                    height: dp(40)
+                    font_style: 'Caption'
+                    theme_text_color: 'Hint'
+                MDScrollView:
+                    MDList:
+                        id: activities_list
+                        spacing: dp(10)
+                
+            
         MDBottomNavigationItem:
             name: "screen 3"
             text: "Settings"
             icon: "cog"
             MDLabel:
-                text: "This is Logout"
+                text: "This is Settings"
                 halign: "center"
 
 """
